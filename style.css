@@ -511,3 +511,58 @@ html[data-quiet-motion="true"] .reply-mote { display: none; }
   .card-dialog[open] { animation: none; }
 }
 [data-skip="true"] .card-dialog[open], html[data-quiet-motion="true"] .card-dialog[open] { animation: none; }
+
+/* Petal note: the empty state is the same footprint as a filled note, so selecting a petal does not shift the page. */
+#petal-note:empty::before {
+  content: 'Every petal has a little story. Pick one. ♡';
+  color: #e5b791; font-size: 16px; font-style: italic; line-height: 1.35;
+}
+@media (max-width: 759px), (orientation: portrait) {
+  #petal-note, #petal-note:not(:empty) { min-height: 104px; }
+  #petal-note {
+    display: flex; flex-direction: column; justify-content: center;
+    margin: 9px auto; padding: 10px 13px; max-width: 42ch; border: 1px solid transparent;
+  }
+}
+
+.ps-link { margin-top: 3px; color: #e5b791; font-size: 14px; font-style: italic; text-decoration: underline; text-underline-offset: 3px; }
+
+.scroll-cue {
+  display: none;
+  position: fixed;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  margin-inline: auto;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  align-items: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 9px 17px;
+  border: 1px solid #c48f6659;
+  border-radius: 40px;
+  background: #1c0d14ed;
+  box-shadow: 0 6px 24px #0008;
+  color: #e5b791;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.2;
+  text-align: center;
+  transition: opacity .35s ease, visibility .35s;
+  animation: arrive .6s ease;
+}
+.scroll-cue svg {
+  flex: none; width: 12px; height: 8px; fill: none; stroke: currentColor;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  animation: cue-bob 2.4s ease-in-out infinite;
+}
+@keyframes cue-bob { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(2px); } }
+@media (max-width: 759px), (orientation: portrait) {
+  .scroll-cue { display: inline-flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue, .scroll-cue svg { animation: none; }
+}
+[data-skip="true"] .scroll-cue svg, html[data-quiet-motion="true"] .scroll-cue svg { animation: none; }

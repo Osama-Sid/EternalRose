@@ -23,6 +23,9 @@ const finalCopy = document.querySelector('#final-copy');
 const skip = document.querySelector('#skip');
 const sound = document.querySelector('#sound');
 const easter = document.querySelector('#easter');
+const finalTitle = document.querySelector('#final-title');
+const psLink = document.querySelector('#ps-link');
+const scrollCue = document.querySelector('#scroll-cue');
 
 const secretPool = [
   'Original plan: A rose. Backup plan: Ferrero Rochers. Final solution: Both.',
@@ -134,6 +137,28 @@ if (typeof IntersectionObserver === 'function') {
   new IntersectionObserver(([entry]) => { stageVisible = entry.isIntersecting; }).observe(stage);
 }
 
+// True when the letter is below the viewport. The observer only reports changes, so the
+// letter is re-observed each time the explore scene shows it (see setScene).
+let letterBelowView = typeof IntersectionObserver !== 'function';
+const letterObserver = typeof IntersectionObserver === 'function'
+  ? new IntersectionObserver(([entry]) => {
+    letterBelowView = !entry.isIntersecting && entry.boundingClientRect.top > 0;
+    syncScrollCue();
+  })
+  : null;
+
+function scrollToLetter() {
+  finalTitle.scrollIntoView({ behavior: shortMotion() ? 'auto' : 'smooth', block: 'start' });
+  finalTitle.focus({ preventScroll: true });
+}
+
+function syncScrollCue() {
+  scrollCue.hidden = !(scene === 'explore' && letterBelowView);
+}
+
+scrollCue.addEventListener('click', scrollToLetter);
+psLink.addEventListener('click', scrollToLetter);
+
 const shortMotion = () => skipMotion || motion.matches;
 const focusSection = (selector) => document.querySelector(selector).focus({ preventScroll: true });
 
@@ -172,9 +197,14 @@ function setScene(next, moveFocus = false) {
   hotspots.hidden = next !== 'explore';
   secretsCopy.hidden = next !== 'explore';
   melodyNote.hidden = next !== 'explore';
+  psLink.hidden = next !== 'explore';
   finalCopy.hidden = next !== 'explore';
   roseAudio.setScene(next);
   if (next === 'explore') {
+    if (letterObserver) {
+      letterObserver.unobserve(finalTitle);
+      letterObserver.observe(finalTitle);
+    }
     placePetals();
     updateDiscovery();
     lastDiscovery = since;
@@ -187,6 +217,7 @@ function setScene(next, moveFocus = false) {
     focusSection(next === 'form' ? '.rose-intro' : '#' + next + '-title');
   }
   if (next === 'hold' && moveFocus) bloomButton.focus({ preventScroll: true });
+  syncScrollCue();
 }
 
 function pointInScene(event) {
