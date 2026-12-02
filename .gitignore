@@ -1,0 +1,28 @@
+# Local editor and workspace configuration
+.vscode/
+*.code-workspace
+
+# Dependencies and build output
+node_modules/
+dist-build/
+
+# Backups and temporary files
+*.bak
+*.backup
+*.tmp
+*.swp
+*~
+
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials*
+secrets.json
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080507">
+  <meta name="description" content="Something a little unexpected.">
+  <meta property="og:title" content="A Little Surprise">
+  <meta property="og:description" content="Something a little unexpected.">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>A Little Surprise</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./rose.js" defer></script>
+  <script src="./audio.js" defer></script>
+  <script src="./experience.js" defer></script>
+</head>
+<body>
+  <main id="experience" data-scene="mystery" aria-labelledby="title">
+    <div class="atmosphere" aria-hidden="true"></div>
+    <canvas id="magic" aria-hidden="true"></canvas>
+    <header class="masthead">
+      <h1 id="title"><span aria-hidden="true">✧</span> The Eternal Rose <span aria-hidden="true">✧</span></h1>
+      <button id="sound" class="sound-button" type="button" aria-label="Soundtrack settings" aria-haspopup="dialog">
+        <span class="music-note" aria-hidden="true">♫</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </header>
+
+    <section id="mystery" class="story" aria-labelledby="mystery-title">
+      <div class="story-ornament" aria-hidden="true"><span>✦</span></div>
+      <h2 id="mystery-title" class="story-title appear" tabindex="-1">So, Juveria... remember Barbeque Nation?</h2>
+      <p class="story-copy appear" style="--delay: .24s">Good food, Ferrero Rochers, and a certain someone looking a little too adorable, as usual.</p>
+      <p class="story-copy appear" style="--delay: .52s">Remember how I told you I wanted to bring you a flower? Well, showing up empty-handed wasn't exactly an option, so chocolates became my little backup plan.</p>
+      <p class="story-copy accent appear" style="--delay: .81s">But the flower was postponed, not forgotten.</p>
+      <p class="story-copy appear" style="--delay: 1.09s">And knowing Ossu, you probably should've seen this coming.</p>
+      <button id="curious" class="gift-button appear" style="--delay: 1.4s" type="button">What are you up to now, Ossu?</button>
+      <div id="music-invitation" class="music-invitation appear" style="--delay: 1.56s">
+        <p>A little surprise deserves a little soundtrack.</p>
+        <button id="accept-music" class="text-button" type="button">Let's hear it ♫</button>
+        <button id="decline-music" class="text-button" type="button">Keep it a little quiet</button>
+      </div>
+    </section>
+
+    <section id="explanation" class="story" hidden aria-labelledby="explanation-title">
+      <div class="story-ornament golden" aria-hidden="true"><span>✦</span></div>
+      <h2 id="explanation-title" class="story-title appear" tabindex="-1">Chocolates got security clearance. The rose didn't.</h2>
+      <p class="story-copy appear" style="--delay: .26s">A box of chocolates was easy to take home. A rose, unfortunately, came with a few more complications.</p>
+      <p class="story-copy appear" style="--delay: .54s">And being the occasionally sensible person that I am, I decided not to get a certain pretty girl into trouble.</p>
+      <p class="story-copy accent appear" style="--delay: .82s">But just because I couldn't give you one doesn't mean you shouldn't have one. And that thought never quite left my mind.</p>
+      <p class="story-copy appear" style="--delay: 1.08s">Fortunately, your Ossu happens to know a little coding.</p>
+      <p class="story-copy appear" style="--delay: 1.08s">So, with a little creativity, a little coding, and perhaps a little too much affection...</p>
+      <p class="story-copy appear" style="--delay: 1.23s">Ossu found another way..</p>
+      <button id="workaround" class="gift-button appear" style="--delay: 1.46s" type="button">And what might that be?</button>
+    </section>
+
+    <section id="rose-chapter" class="rose-chapter" aria-label="The rose" hidden>
+      <div class="rose-visual">
+        <div class="stage" id="stage">
+          <div class="halo" aria-hidden="true"><i></i><b>✦</b><b>✧</b></div>
+          <div class="bloom-light" aria-hidden="true"></div>
+          <canvas id="rose" aria-hidden="true"></canvas>
+          <canvas id="sparks" aria-hidden="true"></canvas>
+          <div id="progress-ring" aria-hidden="true"></div>
+          <button id="bloom" type="button" aria-label="Touch and hold to bloom" hidden></button>
+          <div id="hotspots" role="group" aria-label="Hidden petal messages" hidden></div>
+        </div>
+        <p id="hold-hint" class="rose-hint" hidden>Touch and hold to bloom</p>
+        <section id="secrets-copy" class="secrets-copy" aria-labelledby="secrets-title" hidden>
+          <h2 id="secrets-title" tabindex="-1">Apparently, this rose has a few things to tell you...</h2>
+          <p id="explore-hint" class="rose-hint">Tap the glowing petals to discover its little secrets.</p>
+          <div id="petal-note" role="status" aria-atomic="true"></div>
+          <p id="discovery" aria-live="polite">0 of 12 little secrets discovered.</p>
+          <button id="melody-note" class="surprise-card" type="button" aria-haspopup="dialog" hidden>
+            <span class="surprise-icon" aria-hidden="true">✉ ♪</span>
+            <span class="surprise-title">A little musical secret...</span>
+            <span class="surprise-sub">Something only you might understand.</span>
+            <span class="surprise-tap">Tap to discover ♡</span>
+          </button>
+          <p id="idle-hint" class="rose-hint" hidden>Some little secrets are still waiting for you...</p>
+          <div id="secret-hint" class="secret-hint" hidden>
+            <h3 class="appear" style="--delay: 0s">And you thought you knew all my little secrets...</h3>
+            <p class="appear" style="--delay: .25s">Who said these petals would tell you the same things every time?</p>
+            <p class="secret-glow appear" style="--delay: .5s">Come back another day, pretty girl. This little rose might have something new to tell you. ♡</p>
+          </div>
+          <button id="last-secret" class="gift-button heart-button" type="button" aria-haspopup="dialog" hidden>
+            <span aria-hidden="true">♥</span> One last little thing...
+          </button>
+        </section>
+      </div>
+
+      <div id="bloom-copy" class="rose-copy">
+        <h2 class="rose-intro appear" tabindex="-1">Your rose, as promised.</h2>
+        <p class="story-copy appear" style="--delay: .22s">A little late, a little unconventional, and perhaps a little more effort than a flower usually requires.</p>
+        <p class="story-copy appear" style="--delay: .49s">Not quite the way I imagined giving it to you, but the thought behind it remains the same.</p>
+        <p class="story-copy accent appear" style="--delay: .74s">A little workaround, exclusively for you ❤️.</p>
+        <p class="story-copy appear" style="--delay: 1s">A rose made for you, waiting to bloom at your touch.</p>
+        <div id="hold-controls" hidden>
+          <button id="bloom-fallback" class="text-button" type="button">Patience isn't your thing? Just tap.</button>
+        </div>
+      </div>
+
+      <div id="final-copy" class="rose-copy" hidden>
+        <div class="final-ornament appear" aria-hidden="true">✦</div>
+        <h2 id="final-title" class="final-title appear" tabindex="-1">Our Little Secret</h2>
+        <p class="final-main appear" style="--delay: .24s">A real rose might raise a few questions at home, so here's one that can quietly remain our little secret.</p>
+        <p class="story-copy appear" style="--delay: .5s">No watering, no wilting, no awkward explanations. Just a little flower you can revisit whenever you feel like it.</p>
+        <p class="story-copy accent appear" style="--delay: .74s">The Ferrero Rochers were my little workaround that day. This rose is my little workaround today.</p>
+        <p class="story-copy appear" style="--delay: 1.22s">And yes, I tried making it as pretty as you. Turns out, even technology has its limitations.</p>
+        <p class="story-copy appear" style="--delay: .99s">I hope this slightly unconventional little gesture made you smile.</p>
+        <p class="story-copy appear" style="--delay: 1.46s">With a little code, a little mischief, and a little more affection.</p>
+        <p class="signature appear" style="--delay: 1.7s">— Ossu ♡</p>
+        <footer class="edition">
+          <p>The Eternal Rose</p>
+          <p>Juveria Exclusive Edition · v1.0</p>
+          <p>Designed by Ossu.</p>
+          <p>Powered by code, chocolates and a little affection. ♡</p>
+          <button id="replay" class="gift-button" type="button">Can I have another rose? ♡</button>
+          <p class="replay-caption appear" style="--delay: .2s">Same rose. Different little secrets. Just as much affection.</p>
+        </footer>
+      </div>
+    </section>
+
+    <footer class="utilities"><button id="skip" class="text-button" type="button" aria-pressed="false">Skip animations</button></footer>
+    <noscript><p class="no-script">Enable JavaScript to watch the rose bloom.</p></noscript>
+  </main>
+
+  <dialog id="music-panel" class="gift-dialog" aria-labelledby="music-title">
+    <button class="dialog-close text-button" type="button" aria-label="Close soundtrack settings">×</button>
+    <h2 id="music-title">Melodies You Left With Me</h2>
+    <p>Some are my favourites. Some became special because of you.</p>
+    <div id="theme-choices" class="theme-choices" role="group" aria-label="Melodies"></div>
+    <label for="music-volume">Volume</label>
+    <input id="music-volume" type="range" min="0" max="1" step=".01" value=".25">
+    <label class="effects-label"><input id="music-effects" type="checkbox" checked> Sound effects</label>
+    <p id="music-status" role="status"></p>
+    <p class="panel-footer">Recognize any of these? No cheating. </p>
+  </dialog>
+
+  <dialog id="easter" class="gift-dialog easter" aria-labelledby="easter-title">
+    <button class="dialog-close text-button" type="button" aria-label="Close little secret">×</button>
+    <div id="question">
+      <h2 id="easter-title" tabindex="-1">One last question, Juveria...</h2>
+      <p>After the chocolates, the delayed rose, and all this unnecessary engineering...</p>
+      <p class="accent">Did Ossu manage to make you smile?</p>
+      <div class="answers">
+        <button class="gift-button answer" type="button">Maybe a little. </button>
+        <button class="gift-button answer" type="button">Not admitting it that easily.</button>
+        <button class="gift-button answer" type="button">I want more Ferrero Rochers.</button>
+      </div>
+    </div>
+    <div id="reply" hidden>
+      <div id="reply-art" aria-hidden="true"></div>
+      <h2 id="reply-title" tabindex="-1"></h2>
+      <p id="reply-text"></p>
+      <button id="try-again" class="gift-button" type="button">Try another answer</button>
+    </div>
+  </dialog>
+
+  <dialog id="missing-card" class="gift-dialog melody-secret card-dialog" aria-labelledby="missing-title">
+    <button class="dialog-close text-button" type="button" aria-label="Close The Missing Melody">×</button>
+    <div class="card-art" aria-hidden="true"></div>
+    <h2 id="missing-title" tabindex="-1">The Missing Melody</h2>
+    <p class="appear" style="--delay: .3s">Since you keep complaining about my extremely limited music collection...</p>
+    <p class="appear" style="--delay: .7s">I thought I'd leave a little space for your next recommendation.</p>
+    <p class="accent appear" style="--delay: 1.1s">Look at Ossu, finally expanding his playlist. </p>
+    <p class="appear" style="--delay: 1.5s">Until then, this little melody is yours to choose.</p>
+    <p class="signature appear" style="--delay: 1.9s">To be continued... ♡</p>
+  </dialog>
+
+  <dialog id="melody-secret" class="gift-dialog melody-secret" aria-labelledby="melody-title">
+    <button class="dialog-close text-button" type="button" aria-label="Close melody note">×</button>
+    <div id="melody-art" aria-hidden="true"></div>
+    <div id="melody-story">
+      <h2 id="melody-title" tabindex="-1">Does one of these melodies sound familiar?</h2>
+      <p class="appear" style="--delay: .2s">Before you say it... yes, I know what you're thinking.</p>
+      <p class="accent appear" style="--delay: .46s">Music ke naam pe tumhe bas yahi gaane aate hain. </p>
+      <p class="appear" style="--delay: .72s">Well, in my defence, favourites are favourites for a reason.</p>
+      <p class="appear" style="--delay: .98s">But look closely... or rather, listen closely. There's also a little something you introduced me to during one of our calls.</p>
+      <p class="appear" style="--delay: 1.24s">Apparently, Ossu does listen to things other than his usual two songs. Especially when a certain someone recommends them.</p>
+      <p class="accent appear" style="--delay: 1.5s">Some melodies were already my favourites. Some became special because of you.</p>
+      <p class="signature appear" style="--delay: 1.76s">— Ossu ♡</p>
+      <button id="melody-game-open" class="text-button appear" style="--delay: 2.02s" type="button" aria-controls="melody-game">Let's see if you remember...</button>
+    </div>
+    <div id="melody-game" hidden>
+      <div id="game-quiz">
+        <h2 id="game-title" tabindex="-1">How well do you know Ossu's music collection?</h2>
+        <p id="game-question">Which of these melodies did you introduce me to?</p>
+        <div id="game-options" class="game-options" role="radiogroup" aria-labelledby="game-question"></div>
+        <button id="game-submit" class="gift-button" type="button" disabled>Submit answer</button>
+      </div>
+      <div id="game-reply" hidden>
+        <h2 id="game-reply-title" tabindex="-1"></h2>
+        <p id="game-reply-text"></p>
+        <button id="game-retry" class="gift-button" type="button" hidden>Try again</button>
+        <button id="game-back" class="gift-button" type="button" hidden>Back to the melodies</button>
+      </div>
+    </div>
+    <p id="melody-status" role="status"></p>
+  </dialog>
+</body>
+</html>
